@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S Ratchada Leisure Hotel | SEA Games Guest Information</title>
+
+  <style>
+    /* =========================
+       STYLE INSPIRED BY SCREENSHOT
+       - Olive green bar
+       - Simple sans font
+       - Uppercase navigation
+    ========================== */
+
+    :root{
+      --green: #7FA64A;          /* primary olive green */
+      --green-dark: #5F7F35;
+      --green-soft: #8FB65A;
+      --gray: #777;
+      --light: #f7f7f7;
+      --line: #e6e6e6;
+      --black: #111;
+      --white: #fff;
+      --maxw: 1080px;
+    }
+
+    *{ box-sizing: border-box; }
+
+    body{
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #333;
+    background: var(--white);
+    font-weight: 300; /* lighter mood like the original site */
+    }
+
+    /* =========================
+       TOP BAR
+    ========================== */
+    .topbar{
+      background: var(--green);
+      color: white;
+    }
+
+    .topbar-inner{
+      width: min(94vw, var(--maxw));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 16px;
+    }
+
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .brand-mark{
+      font-size: 54px;
+      font-weight: 300;
+      line-height: 0.8;
+      letter-spacing: -2px;
+      opacity: 0.95;
+    }
+
+    .brand-text{
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-text .title{
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      text-transform: lowercase; /* matches screenshot vibe */
+    }
+
+    .brand-text .subtitle{
+      font-size: 12px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .nav{
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a{
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    font-weight: 400;
+    }
+
+    .nav a.active,
+    .nav a:hover{
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* =========================
+    HERO IMAGE BANNER
+    (S Ratchada pool)
+    ========================== */
+    .hero-banner{
+    width: 100%;
+    height: 320px;
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.15)),
+        url("https://sratchadahotel.com/wp-content/uploads/2016/03/pool.jpg");
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 760px){
+    .hero-banner{
+        height: 210px;
+    }
+    }
+
+    /* =========================
+       HERO STRIP (simple)
+    ========================== */
+    .hero{
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner{
+      width: min(94vw, var(--maxw));
+      margin: 0 auto;
+      padding: 34px 0 26px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .kicker{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #888;
+    margin-bottom: 8px;
+    font-weight: 400;
+    }
+
+    h1{
+      margin: 0 0 8px 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .hero p{
+    margin: 0 0 10px 0;
+    color: #555;
+    line-height: 1.6;
+    font-size: 15px;
+    font-weight: 300;
+    }
+
+    .hero-box{
+      border: 1px solid var(--line);
+      background: var(--light);
+      padding: 16px 18px;
+    }
+
+    .hero-box .row{
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #ddd;
+      font-size: 12.5px;
+    }
+    .hero-box .row:last-child{ border-bottom: none; }
+
+    .pill{
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 10px;
+      margin-top: 8px;
+    }
+    /* =========================
+    TYPOGRAPHY MOOD (website-like)
+    ========================== */
+
+    h1{
+    margin: 0 0 10px 0;
+    font-size: 34px;
+    font-weight: 300;       /* softer hotel style */
+    color: #222;
+    letter-spacing: 0.5px;
+    }
+
+    .section-title{
+    font-size: 22px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #666;
+    margin: 0 0 18px 0;
+    }
+
+    .card h3{
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    font-weight: 300;
+    text-transform: none;  /* closer to screenshot section headers */
+    letter-spacing: 0.2px;
+    color: #555;
+    }
+
+    /* =========================
+       CONTENT
+    ========================== */
+    .section{
+      width: min(94vw, var(--maxw));
+      margin: 0 auto;
+      padding: 26px 0 40px;
+    }
+
+    .section-title{
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 0 0 14px 0;
+      color: #222;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card{
+    border: 1px solid #ededed;
+    background: white;
+    padding: 22px 22px 18px;
+    }
+
+    .card h3{
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .press{
+      display: inline-block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: #efefef;
+      padding: 3px 6px;
+      margin-bottom: 10px;
+    }
+
+    .info-row{
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 13px;
+    }
+    .info-row:last-child{ border-bottom: none; }
+
+    .label{
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+    font-weight: 400;
+    }
+
+    .value{
+    font-weight: 500; /* still clear, but not screaming */
+    text-align: right;
+    color: #333;
+    }
+
+    .note{
+      margin-top: 10px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* =========================
+       WIFI BLOCK
+    ========================== */
+    .wifi{
+      border: 1px solid var(--line);
+      background: var(--light);
+      padding: 18px;
+    }
+
+    .wifi-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .wifi-field{
+      background: white;
+      border: 1px solid #e2e2e2;
+      padding: 12px;
+    }
+
+    .wifi-field .small{
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #777;
+    }
+    .wifi-field .big{
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+    footer{
+      display: block;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 24px 0 90px; /* big bottom buffer */
+      margin-top: 40px;
+      color: #666;
+      font-size: 12px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+    @media (max-width: 920px){
+      .hero-inner{
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px){
+      .nav{ display: none; }
+      .grid{ grid-template-columns: 1fr; }
+      .wifi-grid{ grid-template-columns: 1fr; }
+      .brand-mark{ font-size: 44px; }
+      .brand-text .title{ font-size: 22px; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <span class="title">ratchada</span>
+          <span class="subtitle">Leisure Hotel</span>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <a class="active" href="#info">Accommodation</a>
+        <a href="#services">Facilities & Services</a>
+        <a href="#wifi">Wi-Fi</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO IMAGE -->
+  <div class="hero-banner" role="img" aria-label="S Ratchada Leisure Hotel Swimming Pool"></div>
+
+  <!-- HERO -->
+  <section class="hero" id="info">
+    <div class="hero-inner">
+      <div>
+        <div class="kicker">33rd SEA Games • Thailand 2025</div>
+        <h1>Welcome to S Ratchada Leisure Hotel</h1>
+        <p>
+          Dear SEA Games Athletes and Officials,<br/>
+          We are honored to welcome you and to host you at S Ratchada Leisure Hotel during this special event.
+          This page provides essential service hours and privileges for your stay.
+        </p>
+        <span class="pill">SEA Games Guest Information</span>
+      </div>
+
+      <div class="hero-box">
+        <div class="row">
+          <span><strong>Reception</strong></span>
+          <span>Press 0 • 24 Hours</span>
+        </div>
+        <div class="row">
+          <span><strong>S Cafe Restaurant</strong></span>
+          <span>Press 825, 826</span>
+        </div>
+        <div class="row">
+          <span><strong>Breakfast</strong></span>
+          <span>06:00 - 10:00</span>
+        </div>
+        <div class="row">
+          <span><strong>Pool</strong></span>
+          <span>06:00 - 22:00</span>
+        </div>
+        <div class="row">
+          <span><strong>Fitness</strong></span>
+          <span>07:00 - 20:00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-title">Facilities & Services</div>
+
+    <div class="grid">
+
+      <!-- S Cafe -->
+      <div class="card">
+        <span class="press">Press 825, 826</span>
+        <h3>S Cafe Restaurant</h3>
+        <div class="info-row">
+          <span class="label">Opening Hours</span>
+          <span class="value">06:00 a.m. – 11:00 p.m.</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Breakfast Service</span>
+          <span class="value">06:00 a.m. – 10:00 a.m.</span>
+        </div>
+      </div>
+
+      <!-- Room Service -->
+      <div class="card">
+        <span class="press">Room Service</span>
+        <h3>In-Room Dining</h3>
+        <div class="info-row">
+          <span class="label">Service Hours</span>
+          <span class="value">06:00 a.m. – 11:00 p.m.</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Last Order</span>
+          <span class="value">10:30 p.m.</span>
+        </div>
+      </div>
+
+      <!-- Reception -->
+      <div class="card">
+        <span class="press">Press 0</span>
+        <h3>Reception</h3>
+        <div class="info-row">
+          <span class="label">Availability</span>
+          <span class="value">Open 24 hours daily</span>
+        </div>
+        <div class="note">
+          For assistance, event coordination, or urgent support, please contact Reception anytime.
+        </div>
+      </div>
+
+      <!-- Laundry -->
+      <div class="card">
+        <span class="press">Laundry Service</span>
+        <h3>Laundry Privilege</h3>
+        <div class="info-row">
+          <span class="label">Pick-up</span>
+          <span class="value">Before 12:00 p.m. at Front desk</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Return</span>
+          <span class="value">Next day at 03:00 p.m.</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Complimentary</span>
+          <span class="value">3 pieces per person per day</span>
+        </div>
+        <div class="note">
+          Exclusively for SEA Games athletes and officials.
+        </div>
+      </div>
+
+      <!-- Pool -->
+      <div class="card">
+        <span class="press">Facility</span>
+        <h3>Swimming Pool</h3>
+        <div class="info-row">
+          <span class="label">Opening Hours</span>
+          <span class="value">06:00 a.m. – 10:00 p.m.</span>
+        </div>
+      </div>
+
+      <!-- Fitness -->
+      <div class="card">
+        <span class="press">Facility</span>
+        <h3>Fitness Centre</h3>
+        <div class="info-row">
+          <span class="label">Opening Hours</span>
+          <span class="value">07:00 a.m. – 08:00 p.m.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WIFI -->
+  <section class="section" id="wifi">
+    <div class="section-title">Wi-Fi Access</div>
+
+    <div class="wifi">
+      <div class="note" style="margin-top:0;">
+        Use the following credentials for SEA Games guests.
+      </div>
+
+      <div class="wifi-grid">
+        <div class="wifi-field">
+          <div class="small">Username</div>
+          <div class="big">seagame</div>
+        </div>
+        <div class="wifi-field">
+          <div class="small">Password</div>
+          <div class="big">2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CLOSING -->
+  <section class="section" id="contact">
+    <div class="card">
+      <h3>Our Warmest Welcome</h3>
+      <div class="note" style="font-size: 13px;">
+        On behalf of S Ratchada Leisure Hotel, we wish you a comfortable stay and outstanding success in the 33rd SEA Games.
+        If you need any assistance, please contact Reception by pressing <strong>0</strong>.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    S Ratchada Leisure Hotel • 33rd SEA Games • Thailand 2025
+  </footer>
+
+</body>
+</html>
